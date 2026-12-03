@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Daybook | Smart Task &amp; Expense Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <a class="brand brand-login" href="#" aria-label="Daybook home">
+        <span class="brand-mark" aria-hidden="true">d</span>
+        <span>daybook<span class="brand-period">.</span></span>
+      </a>
+      <p class="eyebrow">A little more clarity, every day</p>
+      <h1 id="login-title">Welcome back</h1>
+      <p class="muted login-intro">Sign in to keep your plans and spending in one calm place.</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" placeholder="e.g. Alex" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+        </div>
+        <p class="form-message" id="login-message" role="alert" aria-live="polite"></p>
+        <button class="button button-primary button-wide" type="submit">Continue <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="login-note">Demo sign-in only. No password is stored or sent anywhere.</p>
+    </div>
+    <div class="login-aside" aria-hidden="true">
+      <div class="aside-orbit orbit-one"></div>
+      <div class="aside-orbit orbit-two"></div>
+      <div class="aside-content">
+        <span class="aside-label">YOUR DAY, IN GOOD ORDER</span>
+        <p>Make room for what matters.</p>
+        <div class="aside-note">
+          <span class="note-icon">✳</span>
+          <div><strong>Small steps add up.</strong><span>Tasks, spending, and a clearer head.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell is-hidden" id="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daybook dashboard">
+        <span class="brand-mark" aria-hidden="true">d</span>
+        <span>daybook<span class="brand-period">.</span></span>
+      </a>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link is-active" type="button" data-page="dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">◫</span> Overview
+        </button>
+        <button class="nav-link" type="button" data-page="tasks">
+          <span class="nav-icon" aria-hidden="true">✓</span> My tasks
+          <span class="nav-count" id="nav-task-count">0</span>
+        </button>
+        <button class="nav-link" type="button" data-page="expenses">
+          <span class="nav-icon" aria-hidden="true">↗</span> Expenses
+        </button>
+        <button class="nav-link" type="button" data-page="reports">
+          <span class="nav-icon" aria-hidden="true">▤</span> Reports
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-spark" aria-hidden="true">✳</span>
+          <p>Good things happen when you keep track.</p>
+        </div>
+        <div class="profile-row">
+          <span class="avatar" id="user-avatar">D</span>
+          <span class="profile-name" id="profile-name">Daybook user</span>
+          <button class="logout-button" id="logout-button" type="button" aria-label="Log out" title="Log out">↪</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <a class="brand" href="#" aria-label="Daybook dashboard">
+            <span class="brand-mark" aria-hidden="true">d</span><span>daybook<span class="brand-period">.</span></span>
+          </a>
+        </div>
+        <p class="topbar-date" id="today-label"></p>
+        <p class="demo-label"><span aria-hidden="true"></span> Personal workspace</p>
+      </header>
+
+      <div class="content-wrap">
+        <p class="status-message" id="app-message" role="status" aria-live="polite"></p>
+
+        <section class="page-section" id="page-dashboard" aria-labelledby="dashboard-title">
+          <div class="page-heading heading-dashboard">
+            <div>
+              <p class="eyebrow">YOUR SPACE</p>
+              <h1 id="dashboard-title">A fresh look at your day<span class="heading-dot">.</span></h1>
+              <p class="muted" id="welcome-copy">A little progress is still progress.</p>
+            </div>
+            <button class="button button-primary" type="button" data-go="tasks">＋ <span>Add a task</span></button>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card summary-total">
+              <div class="summary-card-top"><span class="summary-icon" aria-hidden="true">↗</span><span class="summary-period">ALL TIME</span></div>
+              <p class="summary-label">Total expenses</p>
+              <p class="summary-value" id="total-expenses">₹0</p>
+              <p class="summary-foot">Across all your records</p>
+            </article>
+            <article class="summary-card">
+              <div class="summary-card-top"><span class="summary-icon icon-lilac" aria-hidden="true">◷</span><span class="summary-period" id="month-label">THIS MONTH</span></div>
+              <p class="summary-label">Monthly expenses</p>
+              <p class="summary-value" id="monthly-expenses">₹0</p>
+              <p class="summary-foot">Spending this month</p>
+            </article>
+            <article class="summary-card">
+              <div class="summary-card-top"><span class="summary-icon icon-peach" aria-hidden="true">✓</span><span class="summary-period">TO DO</span></div>
+              <p class="summary-label">Pending tasks</p>
+              <p class="summary-value" id="pending-tasks">0</p>
+              <p class="summary-foot">One thing at a time</p>
+            </article>
+            <article class="summary-card">
+              <div class="summary-card-top"><span class="summary-icon icon-blue" aria-hidden="true">▤</span><span class="summary-period">TRACKED</span></div>
+              <p class="summary-label">Expense records</p>
+              <p class="summary-value" id="total-records">0</p>
+              <p class="summary-foot">Items in your ledger</p>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel task-preview-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">STAY ON TRACK</p><h2>Tasks to focus on</h2></div>
+                <button class="text-button" type="button" data-go="tasks">View all <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="task-preview-list" id="task-preview-list"></div>
+            </article>
+            <article class="panel spending-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">MONEY, MADE SIMPLE</p><h2>Your spending</h2></div>
+                <button class="icon-link" type="button" data-go="expenses" aria-label="View expenses">↗</button>
+              </div>
+              <p class="spending-total" id="dashboard-spending">₹0</p>
+              <p class="muted spending-caption">Total recorded expenses</p>
+              <div class="spending-meter" aria-hidden="true"><span id="spending-meter-fill"></span></div>
+              <p class="spending-note" id="dashboard-spending-note">Add an expense to start your overview.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section is-hidden" id="page-tasks" aria-labelledby="tasks-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">MAKE IT HAPPEN</p><h1 id="tasks-title">My tasks<span class="heading-dot">.</span></h1><p class="muted">Keep your priorities close, and take them one at a time.</p></div>
+          </div>
+          <div class="workspace-grid">
+            <article class="panel form-panel">
+              <div class="panel-heading"><div><p class="eyebrow">A NEW START</p><h2>Add a task</h2></div><span class="form-mark" aria-hidden="true">＋</span></div>
+              <form id="task-form" novalidate>
+                <div class="field"><label for="task-title">Task title</label><input id="task-title" name="taskTitle" type="text" maxlength="120" placeholder="What needs doing?" required></div>
+                <div class="field"><label for="task-date">Due date</label><input id="task-date" name="taskDate" type="date" required></div>
+                <div class="field"><label for="task-status">Starting status</label><select id="task-status" name="taskStatus"><option value="Pending">Pending</option><option value="Completed">Completed</option></select></div>
+                <button class="button button-primary button-wide" type="submit">Add task <span aria-hidden="true">→</span></button>
+              </form>
+            </article>
+            <article class="panel list-panel">
+              <div class="panel-heading"><div><p class="eyebrow">YOUR CHECKLIST</p><h2>All tasks <span class="heading-count" id="task-list-count">0</span></h2></div></div>
+              <div class="task-list" id="task-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section is-hidden" id="page-expenses" aria-labelledby="expenses-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">KEEP IT IN VIEW</p><h1 id="expenses-title">Expenses<span class="heading-dot">.</span></h1><p class="muted">Everyday spending, organized without the fuss.</p></div>
+          </div>
+          <article class="panel form-panel expense-form-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ADD TO YOUR LEDGER</p><h2>Record an expense</h2></div><span class="form-mark" aria-hidden="true">＋</span></div>
+            <form class="expense-form" id="expense-form" novalidate>
+              <div class="field"><label for="expense-title">Expense title</label><input id="expense-title" name="expenseTitle" type="text" maxlength="120" placeholder="e.g. Lunch with the team" required></div>
+              <div class="field"><label for="expense-amount">Amount (₹)</label><input id="expense-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+              <div class="field"><label for="expense-category">Category</label><select id="expense-category" name="category" required><option value="Food">Food</option><option value="Travel">Travel</option><option value="Shopping">Shopping</option><option value="Bills">Bills</option><option value="Other">Other</option></select></div>
+              <div class="field"><label for="expense-date">Date</label><input id="expense-date" name="expenseDate" type="date" required></div>
+              <button class="button button-primary expense-submit" type="submit">Add expense <span aria-hidden="true">→</span></button>
+            </form>
+          </article>
+          <article class="panel ledger-panel">
+            <div class="panel-heading ledger-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>Expense ledger <span class="heading-count" id="expense-list-count">0</span></h2></div>
+              <div class="filter-controls">
+                <div class="search-field"><label class="visually-hidden" for="expense-search">Search expenses by title</label><span aria-hidden="true">⌕</span><input id="expense-search" type="search" placeholder="Search title…" autocomplete="off"></div>
+                <div><label class="visually-hidden" for="category-filter">Filter by category</label><select id="category-filter"><option value="">All categories</option><option value="Food">Food</option><option value="Travel">Travel</option><option value="Shopping">Shopping</option><option value="Bills">Bills</option><option value="Other">Other</option></select></div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <caption class="visually-hidden">Recorded expenses and available actions</caption>
+                <thead><tr><th scope="col">Expense</th><th scope="col">Category</th><th scope="col">Date</th><th scope="col" class="amount-cell">Amount</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+                <tbody id="expense-table"></tbody>
+              </table>
+              <div class="empty-state is-hidden" id="expense-empty"><span class="empty-icon" aria-hidden="true">⌕</span><strong>No records found</strong><p>Try a different search or add your first expense.</p></div>
+            </div>
+            <p class="filter-summary" id="filter-summary" aria-live="polite"></p>
+          </article>
+        </section>
+
+        <section class="page-section is-hidden" id="page-reports" aria-labelledby="reports-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">THE BIGGER PICTURE</p><h1 id="reports-title">Spending report<span class="heading-dot">.</span></h1><p class="muted">A clear snapshot of where your money is going.</p></div>
+            <button class="button button-secondary" id="generate-report" type="button"><span aria-hidden="true">↻</span> Refresh report</button>
+          </div>
+          <div class="report-summary-grid">
+            <article class="summary-card summary-total"><div class="summary-card-top"><span class="summary-icon" aria-hidden="true">↗</span><span class="summary-period">ALL TIME</span></div><p class="summary-label">Total expenses</p><p class="summary-value" id="report-total">₹0</p></article>
+            <article class="summary-card"><div class="summary-card-top"><span class="summary-icon icon-lilac" aria-hidden="true">▤</span><span class="summary-period">ENTRIES</span></div><p class="summary-label">Expense records</p><p class="summary-value" id="report-records">0</p></article>
+            <article class="summary-card"><div class="summary-card-top"><span class="summary-icon icon-peach" aria-hidden="true">↗</span><span class="summary-period">TOP CATEGORY</span></div><p class="summary-label">Highest spending</p><p class="summary-value report-category-value" id="report-highest">—</p></article>
+          </div>
+          <article class="panel report-panel">
+            <div class="panel-heading"><div><p class="eyebrow">WHERE IT GOES</p><h2>Category breakdown</h2></div><span class="report-date" id="report-updated"></span></div>
+            <div class="category-breakdown" id="category-breakdown"></div>
+          </article>
+        </section>
+      </div>
+      <footer class="app-footer"><span>Daybook</span> &nbsp;·&nbsp; A simple space for your everyday.</footer>
+    </main>
+  </div>
+</body>
+</html>
